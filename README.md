@@ -2,7 +2,7 @@
 
 用于快速验证复星 UAT / OpenAPI 端点是否可用的最小脚手架。
 
-最新验证结论见 [docs/2026-03-23-uat-validation-summary.md](/Users/xingyongtao/work/hubble/code/ai-trading/fosun-demo/docs/2026-03-23-uat-validation-summary.md)。
+最新验证结论见 [docs/2026-03-23-uat-validation-summary.md](docs/2026-03-23-uat-validation-summary.md)。
 
 ## 结构
 
