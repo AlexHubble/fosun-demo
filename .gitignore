@@ -70,6 +70,9 @@ instance/
 
 # Sphinx documentation
 docs/_build/
+reports/*.json
+reports/*.md
+!reports/.gitkeep
 
 # PyBuilder
 .pybuilder/
@@ -136,6 +139,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/

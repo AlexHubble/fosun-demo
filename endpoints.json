@@ -1,0 +1,164 @@
+[
+  {
+    "name": "connectivity_root",
+    "enabled": true,
+    "category": "connectivity",
+    "description": "Base host probe for DNS, TLS, and HTTP reachability.",
+    "method": "GET",
+    "path": "/",
+    "requires_auth": false,
+    "expected_statuses": [200, 301, 302, 401, 403, 404]
+  },
+  {
+    "name": "auth_probe",
+    "enabled": true,
+    "category": "account_read",
+    "description": "Create trade session via SessionCreate before encrypted account calls.",
+    "method": "POST",
+    "path": "/api/v1/auth/SessionCreate",
+    "requires_auth": true,
+    "required_env": ["FOSUN_API_KEY", "FOSUN_CLIENT_PRIVATE_KEY_FILE", "FOSUN_SERVER_PUBLIC_KEY_FILE"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "accounts_probe",
+    "enabled": true,
+    "category": "account_read",
+    "description": "List trading accounts and sub-accounts.",
+    "method": "POST",
+    "path": "/api/v1/account/Accounts",
+    "requires_auth": true,
+    "required_env": ["FOSUN_ACCOUNT_ID"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "cash_summary_probe",
+    "enabled": true,
+    "category": "account_read",
+    "description": "Read-only funds summary for the configured account.",
+    "method": "POST",
+    "path": "/api/v1/portfolio/CashSummary",
+    "requires_auth": true,
+    "body": {
+      "subAccountId": "{{FOSUN_ACCOUNT_ID}}"
+    },
+    "required_env": ["FOSUN_ACCOUNT_ID"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "holdings_probe",
+    "enabled": true,
+    "category": "account_read",
+    "description": "Read-only holdings query for the configured account.",
+    "method": "POST",
+    "path": "/api/v1/portfolio/Holdings",
+    "requires_auth": true,
+    "body": {
+      "subAccountId": "{{FOSUN_ACCOUNT_ID}}",
+      "start": 0,
+      "count": 20,
+      "useUsPre": false,
+      "useUsPost": false,
+      "useUsNight": false,
+      "productTypes": [],
+      "currencies": [],
+      "symbols": []
+    },
+    "required_env": ["FOSUN_ACCOUNT_ID"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "market_quote_probe",
+    "enabled": true,
+    "category": "market_data",
+    "description": "Batch quote for a single test security.",
+    "method": "POST",
+    "path": "/api/v1/market/secu/quote",
+    "requires_auth": true,
+    "body": {
+      "codes": ["{{FOSUN_TEST_CODE}}"]
+    },
+    "required_env": ["FOSUN_TEST_CODE"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "market_kline_probe",
+    "enabled": true,
+    "category": "market_data",
+    "method": "POST",
+    "path": "/api/v1/market/kline",
+    "requires_auth": true,
+    "body": {
+      "code": "{{FOSUN_TEST_CODE}}",
+      "ktype": "day",
+      "num": 5
+    },
+    "required_env": ["FOSUN_TEST_CODE"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "market_min_probe",
+    "enabled": true,
+    "category": "market_data",
+    "method": "GET",
+    "path": "/api/v1/market/min",
+    "requires_auth": true,
+    "query": {
+      "code": "{{FOSUN_TEST_CODE}}",
+      "count": 5
+    },
+    "required_env": ["FOSUN_TEST_CODE"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "market_orderbook_probe",
+    "enabled": true,
+    "category": "market_data",
+    "method": "GET",
+    "path": "/api/v1/market/secu/orderbook",
+    "requires_auth": true,
+    "query": {
+      "code": "{{FOSUN_TEST_CODE}}",
+      "count": 5
+    },
+    "required_env": ["FOSUN_TEST_CODE"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "market_tick_probe",
+    "enabled": true,
+    "category": "market_data",
+    "method": "GET",
+    "path": "/api/v1/market/secu/tick",
+    "requires_auth": true,
+    "query": {
+      "code": "{{FOSUN_TEST_CODE}}",
+      "count": 20,
+      "id": -1
+    },
+    "required_env": ["FOSUN_TEST_CODE"],
+    "expected_statuses": [200]
+  },
+  {
+    "name": "order_create_probe",
+    "enabled": false,
+    "category": "trading_write",
+    "description": "Enable after read-only validation is stable. Path is confirmed from the official trade spec.",
+    "method": "POST",
+    "path": "/api/v1/trade/OrderCreate",
+    "requires_auth": true,
+    "required_env": ["FOSUN_ACCOUNT_ID", "FOSUN_TEST_CODE", "FOSUN_TEST_ORDER_QTY"],
+    "body": {
+      "subAccountId": "{{FOSUN_ACCOUNT_ID}}",
+      "stockCode": "00700",
+      "direction": 1,
+      "orderType": 3,
+      "quantity": "{{FOSUN_TEST_ORDER_QTY}}",
+      "price": "{{FOSUN_TEST_ORDER_PRICE}}",
+      "marketCode": "hk",
+      "currency": "HKD",
+      "productType": 5
+    },
+    "expected_statuses": [200]
+  }
+]
